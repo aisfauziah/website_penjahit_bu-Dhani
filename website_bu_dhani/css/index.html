@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Diamond Land - Solusi Properti Premium Terpercaya. Temukan rumah, apartemen, ruko, dan investasi properti terbaik.">
+    <meta name="keywords" content="properti, rumah, apartemen, ruko, investasi properti, beli rumah, jual rumah, sewa properti">
+    <meta name="author" content="Diamond Land">
+    <title>Diamond Land - Properti Premium Terpercaya</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader">
+            <div class="diamond">
+                <div class="diamond-shape"></div>
+            </div>
+            <p>Diamond Land</p>
+        </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="navbar">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">
+                        <i class="fas fa-gem"></i>
+                    </span>
+                    <span class="logo-text">
+                        <span class="logo-name">Diamond</span>
+                        <span class="logo-surname">Land</span>
+                    </span>
+                </a>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link active">Beranda</a></li>
+                        <li><a href="#properties" class="nav-link">Properti</a></li>
+                        <li><a href="#about" class="nav-link">Tentang Kami</a></li>
+                        <li><a href="#services" class="nav-link">Layanan</a></li>
+                        <li><a href="#testimonials" class="nav-link">Testimoni</a></li>
+                        <li><a href="#blog" class="nav-link">Blog</a></li>
+                        <li><a href="#contact" class="nav-link">Kontak</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="nav-actions">
+                    <button class="btn-contact" onclick="scrollToSection('contact')">
+                        Hubungi Kami
+                    </button>
+                    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+                        <i class="fas fa-bars"></i>
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80" alt="Luxury Property" class="hero-img">
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Temukan Properti Impian Anda Bersama <span class="highlight">Diamond Land</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Menyediakan rumah, apartemen, ruko, dan investasi properti terbaik 
+                    dengan harga kompetitif dan layanan profesional.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#properties" class="btn btn-primary">
+                        <i class="fas fa-home"></i>
+                        Lihat Properti
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-comments"></i>
+                        Konsultasi Gratis
+                    </a>
+                </div>
+                
+                <!-- Search Box -->
+                <div class="search-box">
+                    <div class="search-form">
+                        <div class="search-field">
+                            <label>Lokasi</label>
+                            <select id="searchLocation">
+                                <option value="">Pilih Lokasi</option>
+                                <option value="jakarta">Jakarta</option>
+                                <option value="bandung">Bandung</option>
+                                <option value="surabaya">Surabaya</option>
+                                <option value="bali">Bali</option>
+                                <option value="yogyakarta">Yogyakarta</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>Tipe Properti</label>
+                            <select id="searchType">
+                                <option value="">Semua Tipe</option>
+                                <option value="rumah">Rumah</option>
+                                <option value="apartemen">Apartemen</option>
+                                <option value="ruko">Ruko</option>
+                                <option value="tanah">Tanah</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>Harga</label>
+                            <select id="searchPrice">
+                                <option value="">Semua Harga</option>
+                                <option value="1">Kurang dari 500 juta</option>
+                                <option value="2">500 juta - 1 miliar</option>
+                                <option value="3">1 miliar - 5 miliar</option>
+                                <option value="4">Diatas 5 miliar</option>
+                            </select>
+                        </div>
+                        <button class="btn-search" onclick="searchProperties()">
+                            <i class="fas fa-search"></i>
+                            Cari
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Mengapa Memilih Kami</span>
+                <h2 class="section-title">Keunggulan Diamond Land</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Properti Premium</h3>
+                    <p>Koleksi properti eksklusif dari rumah mewah hingga apartemen strategis.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Lokasi Strategis</h3>
+                    <p>Properti di location premium dengan akses mudah ke fasilitas publik.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3>Harga Terbaik</h3>
+                    <p>Harga kompetitif dengan banyak pilihan untuk setiap anggaran Anda.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Proses Aman & Transparan</h3>
+                    <p>Transaksi profesional dengan transparansi penuh dan keamanan terjamin.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section class="properties" id="properties">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Koleksi Kami</span>
+                <h2 class="section-title">Properti Unggulan</h2>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="property-filters">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="rumah">Rumah</button>
+                <button class="filter-btn" data-filter="apartemen">Apartemen</button>
+                <button class="filter-btn" data-filter="ruko">Ruko</button>
+                <button class="filter-btn" data-filter="tanah">Tanah</button>
+            </div>
+            
+            <!-- Properties Grid -->
+            <div class="properties-grid">
+                <!-- Property Card 1 -->
+                <div class="property-card" data-category="rumah">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Villa Mewah Jakarta">
+                        <div class="property-badge">Hot</div>
+                        <div class="property-actions">
+                            <button class="action-btn" aria-label="Wishlist"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">Rp 4,5 Miliar</div>
+                        <h3 class="property-title">Villa Mewah di Pondok Indah</h3>
+                        <p class="property-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Pondok Indah, Jakarta Selatan
+                        </p>
+                        <div class="property-features">
+                            <span><i class="fas fa-ruler-combined"></i> 450 m²</span>
+                            <span><i class="fas fa-bed"></i> 5 Kamar</span>
+                            <span><i class="fas fa-bath"></i> 4 Kamar Mandi</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showPropertyDetail(1)">Lihat Detail</button>
+                    </div>
+                </div>
+                
+                <!-- Property Card 2 -->
+                <div class="property-card" data-category="apartemen">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" alt="Apartemen Modern">
+                        <div class="property-badge">Baru</div>
+                        <div class="property-actions">
+                            <button class="action-btn" aria-label="Wishlist"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">Rp 1,2 Miliar</div>
+                        <h3 class="property-title">Apartemen Prestige Tower</h3>
+                        <p class="property-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            SCBD, Jakarta Selatan
+                        </p>
+                        <div class="property-features">
+                            <span><i class="fas fa-ruler-combined"></i> 120 m²</span>
+                            <span><i class="fas fa-bed"></i> 2 Kamar</span>
+                            <span><i class="fas fa-bath"></i> 2 Kamar Mandi</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showPropertyDetail(2)">Lihat Detail</button>
+                    </div>
+                </div>
+                
+                <!-- Property Card 3 -->
+                <div class="property-card" data-category="rumah">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Rumah Minimalis Bandung">
+                        <div class="property-actions">
+                            <button class="action-btn" aria-label="Wishlist"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">Rp 2,8 Miliar</div>
+                        <h3 class="property-title">Rumah Minimalis di Dago</h3>
+                        <p class="property-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Dago, Bandung
+                        </p>
+                        <div class="property-features">
+                            <span><i class="fas fa-ruler-combined"></i> 280 m²</span>
+                            <span><i class="fas fa-bed"></i> 4 Kamar</span>
+                            <span><i class="fas fa-bath"></i> 3 Kamar Mandi</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showPropertyDetail(3)">Lihat Detail</button>
+                    </div>
+                </div>
+                
+                <!-- Property Card 4 -->
+                <div class="property-card" data-category="ruko">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80" alt="Ruko Strategis">
+                        <div class="property-badge">Investasi</div>
+                        <div class="property-actions">
+                            <button class="action-btn" aria-label="Wishlist"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">Rp 3,5 Miliar</div>
+                        <h3 class="property-title">Ruko Premium di Sudirman</h3>
+                        <p class="property-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Jl. Sudirman, Jakarta Pusat
+                        </p>
+                        <div class="property-features">
+                            <span><i class="fas fa-ruler-combined"></i> 200 m²</span>
+                            <span><i class="fas fa-store"></i> 3 Lantai</span>
+                            <span><i class="fas fa-parking"></i> 2 Parkir</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showPropertyDetail(4)">Lihat Detail</button>
+                    </div>
+                </div>
+                
+                <!-- Property Card 5 -->
+                <div class="property-card" data-category="apartemen">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Apartemen Bali">
+                        <div class="property-badge">Beachfront</div>
+                        <div class="property-actions">
+                            <button class="action-btn" aria-label="Wishlist"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">Rp 2,5 Miliar</div>
+                        <h3 class="property-title">Beachfront Villa Seminyak</h3>
+                        <p class="property-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Seminyak, Bali
+                        </p>
+                        <div class="property-features">
+                            <span><i class="fas fa-ruler-combined"></i> 180 m²</span>
+                            <span><i class="fas fa-bed"></i> 3 Kamar</span>
+                            <span><i class="fas fa-bath"></i> 3 Kamar Mandi</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showPropertyDetail(5)">Lihat Detail</button>
+                    </div>
+                </div>
+                
+                <!-- Property Card 6 -->
+                <div class="property-card" data-category="tanah">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80" alt="Tanah Kavling">
+                        <div class="property-badge">Tersedia</div>
+                        <div class="property-actions">
+                            <button class="action-btn" aria-label="Wishlist"><i class="fas fa-heart"></i></button>
+                            <button class="action-btn" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">Rp 1,8 Miliar</div>
+                        <h3 class="property-title">Kavling Elite di Yogyakarta</h3>
+                        <p class="property-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Sleman, Yogyakarta
+                        </p>
+                        <div class="property-features">
+                            <span><i class="fas fa-ruler-combined"></i> 1000 m²</span>
+                            <span><i class="fas fa-road"></i> Jalan Utama</span>
+                            <span><i class="fas fa-water"></i> Listrik & Air</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="showPropertyDetail(6)">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-footer">
+                <a href="#properties" class="btn btn-primary">Lihat Semua Properti <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80" alt="Tentang Diamond Land">
+                    <div class="about-experience">
+                        <span class="exp-number">10+</span>
+                        <span class="exp-text">Tahun Pengalaman</span>
+                    </div>
+                </div>
+                
+                <div class="about-content" data-aos="fade-left">
+                    <span class="section-subtitle">Tentang Kami</span>
+                    <h2 class="section-title">Diamond Land</h2>
+                    <p class="about-description">
+                        Diamond Land adalah perusahaan properti terpercaya yang telah membantu 
+                        ribuan klien menemukan rumah impian mereka sejak 2016. Kami berkomitmen 
+                        untuk memberikan layanan terbaik dengan integritas dan profesionalisme.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Layanan profesional dan berpengalaman</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Transaksi transparan dan aman</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Bantuan pembiayaan strategis</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Dukungan purna jual</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="btn btn-primary">Konsultasi Gratis <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <!-- Statistics -->
+            <div class="statistics" data-aos="fade-up">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-label">Properti Terjual</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number" data-count="1000">0</div>
+                    <div class="stat-label">Klien Puas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="stat-number" data-count="10">0</div>
+                    <div class="stat-label">Tahun Pengalaman</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="stat-number" data-count="25">0</div>
+                    <div class="stat-label">Penghargaan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Layanan Kami</span>
+                <h2 class="section-title">Apa yang Kami Tawarkan</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-sign"></i>
+                    </div>
+                    <h3>Jual Properti</h3>
+                    <p>Dapatkan harga terbaik untuk properti Anda dengan jangkauan pasar yang luas.</p>
+                </div>
+                
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-search-dollar"></i>
+                    </div>
+                    <h3>Beli Properti</h3>
+                    <p>Bantuan lengkap dari pencarian hingga proses akuisisi properti.</p>
+                </div>
+                
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>Sewa Properti</h3>
+                    <p>KCollection panjang properti sewa untuk kebutuhan hunian maupun investasi.</p>
+                </div>
+                
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Konsultasi Investasi</h3>
+                    <p>Strategi investasi properti yang menguntungkan dengan analisis pasar.</p>
+                </div>
+                
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Manajemen Properti</h3>
+                    <p>Kelola properti Anda dengan profesional untuk hasil maksimal.</p>
+                </div>
+                
+                <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <h3>Konsultasi Hukum</h3>
+                    <p>Bantuan hukum untuk transaksi properti yang aman dan legal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Testimoni Klien</span>
+                <h2 class="section-title">Apa Kata Mereka</h2>
+            </div>
+            
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Pengalaman yang luar biasa! Tim Diamond Land sangat profesional dan membantu kami 
+                        menemukan rumah keluarga yang sempurna. Sangat direkomendasikan!"
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Budi Santoso">
+                        <div class="author-info">
+                            <h4>Budi Santoso</h4>
+                            <span>Pengusaha</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Terima kasih Diamond Land atas bantuannya dalam investasi properti saya. Prosesnya sangat transparan 
+                        dan saya merasa sangat aman. Sekarang portofolio properti saya berkembang dengan baik!"
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Siti Rahayu">
+                        <div class="author-info">
+                            <h4>Siti Rahayu</h4>
+                            <span>Wiraswasta</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Layanan yang sangat memuaskan. Tim mereka sangat mengerti kebutuhan klien dan memberikan 
+                        opsi yang sesuai budget. Sekarang kami sudah pindah ke rumah impian kami!"
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Ahmad Wijaya">
+                        <div class="author-info">
+                            <h4>Ahmad Wijaya</h4>
+                            <span>Karyawan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Artikel Terbaru</span>
+                <h2 class="section-title">Blog & Tips Properti</h2>
+            </div>
+            
+            <div class="blog-grid">
+                <!-- Blog 1 -->
+                <article class="blog-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Tips Membeli Rumah">
+                        <div class="blog-category">Tips</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 15 Jun 2026</span>
+                            <span><i class="fas fa-user"></i> Admin</span>
+                        </div>
+                        <h3>10 Tips Membeli Rumah Pertama untuk Millennials</h3>
+                        <p>Panduan lengkap untuk membeli rumah pertama Anda dengan budget yang terjangkau...</p>
+                        <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <!-- Blog 2 -->
+                <article class="blog-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1554224155-984d5ad6db9f?w=600&q=80" alt="Investasi Properti">
+                        <div class="blog-category">Investasi</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 10 Jun 2026</span>
+                            <span><i class="fas fa-user"></i> Admin</span>
+                        </div>
+                        <h3>Mengapa Properti Tetap Investasi yang Tepat di 2026</h3>
+                        <p>Analisis mendalam tentang tren investasi properti dan proyeksi ke depan...</p>
+                        <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <!-- Blog 3 -->
+                <article class="blog-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" alt="Tren Properti">
+                        <div class="blog-category">Trend</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 5 Jun 2026</span>
+                            <span><i class="fas fa-user"></i> Admin</span>
+                        </div>
+                        <h3>5 Tren Properti yang Akan Populer di 2026</h3>
+                        <p>Dari smart home hingga eco-friendly living, berikut tren yang perlu Anda ketahui...</p>
+                        <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Hubungi Kami</span>
+                <h2 class="section-title">Konsultasi Gratis</h2>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info" data-aos="fade-right">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Alamat</h4>
+                            <p>Jl. Sudirman No. 123, Jakarta Selatan, DKI Jakarta 10220</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Telepon</h4>
+                            <p>+62 21 1234 5678</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>info@diamondland.id</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Jam Operasional</h4>
+                            <p>Senin - Sabtu: 09.00 - 18.00 WIB</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contactForm" data-aos="fade-left">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" name="name" required placeholder="Masukkan nama Anda">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="email@anda.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Nomor Telepon</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+62 xxx xxxx xxxx">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subjek</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Pilih Subjek</option>
+                            <option value="beli">Ingin Membeli Properti</option>
+                            <option value="jual">Ingin Jual Properti</option>
+                            <option value="sewa">Ingin Sewa Properti</option>
+                            <option value="konsultasi">Konsultasi Investasi</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Pesan</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Tulis pesan Anda..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-paper-plane"></i>
+                        Kirim Pesan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-about">
+                        <a href="index.html" class="logo">
+                            <span class="logo-icon">
+                                <i class="fas fa-gem"></i>
+                            </span>
+                            <span class="logo-text">
+                                <span class="logo-name">Diamond</span>
+                                <span class="logo-surname">Land</span>
+                            </span>
+                        </a>
+                        <p>
+                            Partner terpercaya Anda untuk menemukan propertiimpian. Kami berkomitmen 
+                            memberikan layanan terbaik dengan integritas dan profesionalisme.
+                        </p>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Link Cepat</h4>
+                        <ul>
+                            <li><a href="#home">Beranda</a></li>
+                            <li><a href="#properties">Properti</a></li>
+                            <li><a href="#about">Tentang Kami</a></li>
+                            <li><a href="#services">Layanan</a></li>
+                            <li><a href="#testimonials">Testimoni</a></li>
+                            <li><a href="#blog">Blog</a></li>
+                            <li><a href="#contact">Kontak</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-services">
+                        <h4>Layanan</h4>
+                        <ul>
+                            <li><a href="#services">Jual Properti</a></li>
+                            <li><a href="#services">Beli Properti</a></li>
+                            <li><a href="#services">Sewa Properti</a></li>
+                            <li><a href="#services">Konsultasi Investasi</a></li>
+                            <li><a href="#services">Manajemen Properti</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-newsletter">
+                        <h4>Newsletter</h4>
+                        <p>Dapatkan informasi terbaru tentang properti dan tips investasi.</p>
+                        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                            <input type="email" placeholder="Masukkan email Anda" required>
+                            <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 Diamond Land. All rights reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Kebijakan Privasi</a>
+                        <a href="#">Syarat & Ketentuan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281234567890" class="floating-whatsapp" id="floatingWhatsApp" target="_blank" aria-label="Chat WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Hubungi Kami</span>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Property Modal -->
+    <div class="modal" id="propertyModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePropertyModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="propertyModalContent">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
